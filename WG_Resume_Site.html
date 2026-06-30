@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Wenjian Guan — MS&T / Bioprocess Engineering</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0B0F13;
+    --panel:#121922;
+    --panel-2:#0F151C;
+    --line:#23303C;
+    --copper:#D98E48;
+    --teal:#4FB3BF;
+    --text:#E7EDF2;
+    --muted:#8496A3;
+    --muted-2:#5C6E7B;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter', sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    background-image:
+      linear-gradient(rgba(217,142,72,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(217,142,72,0.025) 1px, transparent 1px);
+    background-size:48px 48px;
+    pointer-events:none;
+    z-index:0;
+  }
+  .wrap{max-width:880px; margin:0 auto; padding:0 28px; position:relative; z-index:1;}
+  .mono{font-family:'JetBrains Mono', monospace;}
+
+  /* ---------- HEADER ---------- */
+  header{
+    padding:64px 0 48px;
+    border-bottom:1px solid var(--line);
+  }
+  .status-row{
+    display:flex; align-items:center; gap:8px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px; letter-spacing:0.12em;
+    color:var(--teal);
+    margin-bottom:24px;
+    text-transform:uppercase;
+  }
+  .dot{width:7px; height:7px; border-radius:50%; background:var(--teal); box-shadow:0 0 8px var(--teal); animation:pulse 2.4s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{opacity:1;} 50%{opacity:0.35;}}
+  h1{
+    font-family:'Sora', sans-serif;
+    font-weight:800;
+    font-size:clamp(34px,5vw,52px);
+    letter-spacing:-0.02em;
+    line-height:1.05;
+  }
+  .role{
+    font-family:'Sora', sans-serif;
+    font-weight:600;
+    font-size:18px;
+    color:var(--copper);
+    margin-top:10px;
+  }
+  .tagline{
+    color:var(--muted);
+    margin-top:14px;
+    max-width:560px;
+    font-size:15px;
+  }
+  .contact-row{
+    display:flex; flex-wrap:wrap; gap:18px;
+    margin-top:28px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:13px;
+    color:var(--muted);
+  }
+  .contact-row a{color:var(--muted); text-decoration:none; border-bottom:1px solid var(--line); padding-bottom:1px;}
+  .contact-row a:hover{color:var(--copper); border-color:var(--copper);}
+
+  /* ---------- STAT GAUGES ---------- */
+  .gauges{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+    margin-top:40px;
+  }
+  .gauge{
+    background:var(--panel);
+    padding:22px 20px;
+  }
+  .gauge .num{
+    font-family:'JetBrains Mono', monospace;
+    font-size:28px; font-weight:600;
+    color:var(--copper);
+  }
+  .gauge .num span{font-size:15px; color:var(--muted-2);}
+  .gauge .label{
+    font-size:11px; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--muted); margin-top:6px;
+  }
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:56px 0;}
+  section + section{border-top:1px solid var(--line);}
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--copper);
+    display:flex; align-items:center; gap:10px;
+    margin-bottom:22px;
+  }
+  .eyebrow::after{content:""; height:1px; flex:1; background:var(--line);}
+  h2{font-family:'Sora',sans-serif; font-size:22px; font-weight:700; margin-bottom:4px;}
+
+  .summary-list{list-style:none;}
+  .summary-list li{
+    position:relative; padding-left:22px; margin-bottom:14px; color:var(--text); font-size:15px;
+  }
+  .summary-list li::before{
+    content:"▸"; position:absolute; left:0; color:var(--teal); font-size:13px; top:2px;
+  }
+
+  /* ---------- TIMELINE ---------- */
+  .timeline{position:relative; padding-left:28px;}
+  .timeline::before{
+    content:""; position:absolute; left:5px; top:6px; bottom:6px; width:2px;
+    background:linear-gradient(var(--copper), var(--teal) 60%, var(--line));
+  }
+  .job{position:relative; margin-bottom:40px;}
+  .job:last-child{margin-bottom:0;}
+  .job::before{
+    content:""; position:absolute; left:-28px; top:6px; width:12px; height:12px; border-radius:50%;
+    background:var(--bg); border:2px solid var(--copper);
+  }
+  .job-head{
+    display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:8px 16px;
+    margin-bottom:4px;
+  }
+  .job-title{font-family:'Sora',sans-serif; font-weight:700; font-size:17px;}
+  .job-meta{font-size:13.5px; color:var(--muted);}
+  .job-dates{
+    font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--teal);
+    white-space:nowrap;
+  }
+  .job ul{list-style:none; margin-top:12px;}
+  .job ul li{
+    position:relative; padding-left:18px; margin-bottom:8px; font-size:14.5px; color:#C7D2DA;
+  }
+  .job ul li::before{
+    content:"–"; position:absolute; left:0; color:var(--muted-2);
+  }
+  .job ul li.highlight{color:var(--text);}
+  .job ul li.highlight strong{color:var(--copper);}
+
+  /* ---------- EDU / PUB ---------- */
+  .edu-item{margin-bottom:22px;}
+  .edu-item:last-child{margin-bottom:0;}
+  .edu-top{display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px 16px;}
+  .edu-degree{font-family:'Sora',sans-serif; font-weight:700; font-size:16px;}
+  .edu-dates{font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--teal);}
+  .edu-school{color:var(--muted); font-size:14px; margin-top:2px;}
+  .edu-diss{color:var(--muted-2); font-size:13.5px; margin-top:6px; font-style:italic;}
+
+  .pub-list{list-style:none; font-size:13px; color:var(--muted);}
+  .pub-list li{padding-left:18px; position:relative; margin-bottom:12px;}
+  .pub-list li::before{content:"§"; position:absolute; left:0; color:var(--line); font-family:'JetBrains Mono',monospace;}
+
+  /* ---------- SKILLS ---------- */
+  .tag-grid{display:flex; flex-wrap:wrap; gap:8px;}
+  .tag{
+    font-family:'JetBrains Mono', monospace; font-size:12px;
+    border:1px solid var(--line); color:var(--muted); padding:6px 12px;
+    background:var(--panel);
+  }
+  .tag.accent{border-color:var(--copper); color:var(--copper);}
+  .tag.teal{border-color:var(--teal); color:var(--teal);}
+
+  footer{
+    padding:36px 0 56px; text-align:center; color:var(--muted-2);
+    font-family:'JetBrains Mono', monospace; font-size:11.5px; letter-spacing:0.05em;
+  }
+
+  @media (max-width:640px){
+    .gauges{grid-template-columns:1fr;}
+    header{padding:44px 0 36px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header>
+    <div class="status-row"><span class="dot"></span> OPEN TO MS&T / PROCESS ENGINEERING ROLES — PHARMA &amp; BIOLOGICS</div>
+    <h1>Wenjian Guan, Ph.D.</h1>
+    <div class="role">Manufacturing Science &amp; Technology — Process Development &amp; Tech Transfer</div>
+    <p class="tagline">Chemical engineer specializing in QbD process design, scale-up, and technology transfer across vaccines, biologics, and small-molecule APIs.</p>
+    <div class="contact-row">
+      <a href="mailto:work.guan.wenjian@gmail.com">work.guan.wenjian@gmail.com</a>
+      <span>(781) 350-6931</span>
+      <span>Belmont, MA</span>
+    </div>
+
+    <div class="gauges">
+      <div class="gauge">
+        <div class="num">10<span>+ yrs</span></div>
+        <div class="label">Bioprocess &amp; MS&amp;T Experience</div>
+      </div>
+      <div class="gauge">
+        <div class="num">1L→250L<span></span></div>
+        <div class="label">Lab to Pilot Scale Range</div>
+      </div>
+      <div class="gauge">
+        <div class="num">$30M<span>/yr</span></div>
+        <div class="label">COGS Reduction Delivered</div>
+      </div>
+    </div>
+  </header>
+
+  <section id="summary">
+    <div class="eyebrow">01 — Summary</div>
+    <ul class="summary-list">
+      <li>PhD chemical engineer with deep expertise in pharmaceutical Quality by Design (QbD): process design, qualification, and continuous process verification.</li>
+      <li>Extensive upstream development (bacterial fermentation, biocatalysis, bioconversion) at lab scale (1L–10L) and pilot scale (150L–250L), plus midstream recovery (lysis, flocculation, extraction, crystallization).</li>
+      <li>Subject matter expert for pneumococcal conjugate vaccine, mRNA vaccine, and cell-free nucleic acid enzyme platforms — spanning manufacturing support (Six Sigma Green Belt), continuous improvement (Lean), facility fit, and next-gen process development.</li>
+      <li>Goal-oriented technical leader focused on process robustness, COGS reduction, and operational excellence across multi-modality biologics and small-molecule API portfolios.</li>
+    </ul>
+  </section>
+
+  <section id="experience">
+    <div class="eyebrow">02 — Experience</div>
+    <div class="timeline">
+
+      <div class="job">
+        <div class="job-head">
+          <div>
+            <div class="job-title">Senior Engineer, Process Engineering &amp; Technology</div>
+            <div class="job-meta">Takeda — Cambridge, MA</div>
+          </div>
+          <div class="job-dates">JUN 2025 — MAR 2026</div>
+        </div>
+        <ul>
+          <li>Supported technology transfer, process performance qualification (PPQ), and manufacturing root-cause investigations for small-molecule APIs.</li>
+          <li>Led project-specific process understanding, process characterization, and risk assessment.</li>
+          <li>Served as SME for biocatalysis and crystallization in small-molecule synthesis and isolation.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-head">
+          <div>
+            <div class="job-title">Principal Scientist, Upstream — MSAT</div>
+            <div class="job-meta">Pfizer Global Supply — Andover, MA</div>
+          </div>
+          <div class="job-dates">AUG 2022 — MAR 2025</div>
+        </div>
+        <ul>
+          <li>Led bacterial upstream team; represented MSAT on Pfizer's cross-functional Co-Development team for the bacterial drug substance portfolio (polysaccharide, recombinant protein, plasmid, enzyme).</li>
+          <li class="highlight">Drove a yield-improvement initiative delivering a <strong>20–30% mass increase</strong> per polysaccharide batch — <strong>~$30MM/year</strong> COGS reduction for the franchise.</li>
+          <li>Led NextGen process development applying Lean Six Sigma principles.</li>
+          <li>Directed lab activities for manufacturing and network commitments: scale-up/scale-down, process characterization, process validation (ICH Q8–Q11), DSI supply, raw material qualification, comparability studies.</li>
+          <li>Authored and reviewed validation protocols, SOPs, technical reports, and regulatory query responses.</li>
+          <li>Supported facility fit, commissioning, and qualification of bioreactor systems and advanced PAT (turbidity, capacitance, FT-NIR, trace metabolite analyzers).</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-head">
+          <div>
+            <div class="job-title">Principal Scientist, Bioprocess Development</div>
+            <div class="job-meta">Pfizer Global Supply — Kalamazoo, MI</div>
+          </div>
+          <div class="job-dates">OCT 2019 — AUG 2022</div>
+        </div>
+        <ul>
+          <li>SME in enzymatic bioconversion, reaction engineering, crystallization, and downstream isolation for small-molecule APIs.</li>
+          <li>Led NextGen process development targeting replacement of chemical catalysis with bioconversion.</li>
+          <li>Collaborated across analytical, fermentation, protein engineering, and genetics teams on enzyme evolution and strain development.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-head">
+          <div>
+            <div class="job-title">Senior Scientist, Bioprocess Development</div>
+            <div class="job-meta">Pfizer Global Supply — Kalamazoo, MI</div>
+          </div>
+          <div class="job-dates">AUG 2018 — OCT 2019</div>
+        </div>
+        <ul>
+          <li>SME in enzymatic bioconversion, reaction engineering, crystallization, and downstream isolation for small-molecule APIs.</li>
+          <li class="highlight"><strong>Pfizer 2020 Annual Bold Move Award</strong> recipient — established a droplet-microfluidics-based ultra-high-throughput screening platform that expedited strain/enzyme screening timelines.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-head">
+          <div>
+            <div class="job-title">Scientist</div>
+            <div class="job-meta">Hunter Biodiscovery — Massachusetts</div>
+          </div>
+          <div class="job-dates">MAY 2016 — AUG 2018</div>
+        </div>
+        <ul>
+          <li>Developed a droplet-based microfluidics platform for high-throughput drug screening: cell/hydrogel encapsulation, DNA-barcoded library generation, live/dead sorting, next-gen sequencing.</li>
+          <li>Led design, fabrication, prototyping, and optimization of microfluidic devices for cell-based assays.</li>
+          <li>Formulated streptavidin-conjugated microhydrogels for capturing biotinylated DNA barcodes.</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="eyebrow">03 — Core Capabilities</div>
+    <div class="tag-grid">
+      <span class="tag accent">QbD / ICH Q8–Q11</span>
+      <span class="tag accent">Technology Transfer</span>
+      <span class="tag accent">PPQ &amp; Process Validation</span>
+      <span class="tag">Fermentation &amp; Biocatalysis</span>
+      <span class="tag">Crystallization</span>
+      <span class="tag">Downstream Isolation</span>
+      <span class="tag teal">PAT (FT-NIR, Capacitance, Turbidity)</span>
+      <span class="tag teal">Lean Six Sigma</span>
+      <span class="tag">Facility Fit &amp; Commissioning</span>
+      <span class="tag">Risk Assessment</span>
+      <span class="tag">Microfluidics</span>
+      <span class="tag">Vaccines &amp; Biologics</span>
+      <span class="tag">Small Molecule APIs</span>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="eyebrow">04 — Education</div>
+    <div class="edu-item">
+      <div class="edu-top">
+        <div class="edu-degree">Ph.D., Chemical Engineering</div>
+        <div class="edu-dates">AUG 2011 — MAR 2016</div>
+      </div>
+      <div class="edu-school">Auburn University · GPA 4.0/4.0</div>
+      <div class="edu-diss">Dissertation: Fermentative bioconversion of industrial and agricultural wastes into renewable biochemicals (biobutanol, bioethanol, lactic acid) and cellulase enzymes.</div>
+    </div>
+    <div class="edu-item">
+      <div class="edu-top">
+        <div class="edu-degree">B.Eng., Chemical Engineering</div>
+        <div class="edu-dates">SEP 2007 — JUN 2011</div>
+      </div>
+      <div class="edu-school">Dalian University of Technology · 3.8/4.0</div>
+    </div>
+  </section>
+
+  <section id="publications">
+    <div class="eyebrow">05 — Selected Publications</div>
+    <ul class="pub-list">
+      <li>Guan, W., Shi, S., Tu, M., Lee, Y.Y. (2015). ABE production from paper mill sludge by simultaneous saccharification and co-fermentation. <em>Bioresource Technology</em>, 200, 713–721.</li>
+      <li>Guan, W., Shi, S., Kang, L., Li, J. (2018). Cellulase production from Kraft hardwood pulp by T. reesei Rut C-30. <em>Biofuels, Bioproducts &amp; Biorefining</em>.</li>
+      <li>Guan, W., Lee, Y.Y. (2017). ABE production from fermentation of hot-water-extracted hemicellulose hydrolysate of pulping woods. <em>Ind. Eng. Chem. Res.</em>, 57(2), 775–783.</li>
+      <li>Guan, W., Lee, Y.Y. (2018). Effect of Tween 80 on fermentative butanol production from alkali-pretreated switchgrass. <em>Biochemical Engineering Journal</em>, 135, 61–70.</li>
+      <li>Guan, W.*, Xu, G.*, Shi, S., Blersch, D. (2018). Adsorption model development for mass transport characteristics of MFEP structure. <em>Chem. Eng. J.</em>, 354, 922–931.</li>
+      <li>Guan, W., Haynes, D.R., Lee, Y.Y. (2014). Effects of cationic polyelectrolytes on enzymatic hydrolysis of pulp mill sludge under high solid loading. <em>J. Science and Technology for Forest Products and Processes</em>, 4(2), 36–43.</li>
+    </ul>
+  </section>
+
+  <footer>WENJIAN GUAN · MS&amp;T / PROCESS ENGINEERING · LAST UPDATED 2026</footer>
+
+</div>
+
+</body>
+</html>
